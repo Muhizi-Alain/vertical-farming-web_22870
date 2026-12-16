@@ -11,7 +11,7 @@ import java.util.UUID;
 public interface CropBatchRepository extends JpaRepository<CropBatch, UUID> {
 
     List<CropBatch> findByCropNameIgnoreCaseOrderByVarietyAsc(String cropName);
-//we are selecting all cropbatch on a certain grower using his ID
+
     @Query("SELECT DISTINCT p.cropBatch FROM PlantingCycle p WHERE p.grower.id = :growerId")
     List<CropBatch> findOfGrower(@Param("growerId") UUID growerId);
 }

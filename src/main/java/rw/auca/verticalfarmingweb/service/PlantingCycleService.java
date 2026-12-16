@@ -21,7 +21,7 @@ import java.util.UUID;
 
 @Service
 public class PlantingCycleService {
-//Create variables for accessing plantingcyclerepository,cropbatchrepository,growertowerrepository,harvestrecordrepository
+
     private final PlantingCycleRepository plantingCycleRepository;
     private final CropBatchRepository cropBatchRepository;
     private final GrowerRepository growerRepository;
@@ -33,8 +33,7 @@ public class PlantingCycleService {
         this.growerRepository = growerRepository;
         this.harvestRecordRepository = harvestRecordRepository;
     }
-//CRUD method implimentation    
-//Insert Plantingcycle
+
     public String save(PlantingCycle body) {
         if (body.getPlantingDate() != null && body.getPlantingDate().isBefore(LocalDate.now())) {
             return "Planting cycle date cannot be in the past";
@@ -53,15 +52,15 @@ public class PlantingCycleService {
         plantingCycleRepository.save(cycle);
         return "Planting cycle saved successfully";
     }
-//Search all Plantingcycle
+
     public List<PlantingCycle> findAll() {
         return plantingCycleRepository.findAll();
     }
-//Search one plantingcycle refer to its ID
+
     public Optional<PlantingCycle> findById(UUID id) {
         return plantingCycleRepository.findById(id);
     }
-//Update platingcycle using its ID
+
     public Optional<PlantingCycle> update(UUID id, PlantingCycle body) {
         Optional<PlantingCycle> found = plantingCycleRepository.findById(id);
         if (found.isEmpty()) {
@@ -82,7 +81,7 @@ public class PlantingCycleService {
         existing.setGrower(grower.get());
         return Optional.of(plantingCycleRepository.save(existing));
     }
-//Delete one plantingcycle using its ID
+
     public String delete(UUID id) {
         Optional<PlantingCycle> found = plantingCycleRepository.findById(id);
         if (found.isEmpty()) {
@@ -94,22 +93,15 @@ public class PlantingCycleService {
         plantingCycleRepository.delete(found.get());
         return "Planting cycle deleted successfully";
     }
-//Delete all
-    @Transactional
-    public String deleteAll() {
-        harvestRecordRepository.deleteAll();
-        plantingCycleRepository.deleteAll();
-        return "All planting cycles deleted successfully";
-    }
-//Search plantingcycle status
+
     public List<PlantingCycle> findByStatus(CycleStatus status) {
         return plantingCycleRepository.findByStatusOrderByPlantingDateAsc(status);
     }
-//Search plantingcycle refer to start date and end date
+
     public List<PlantingCycle> findBetween(LocalDate start, LocalDate end) {
         return plantingCycleRepository.findByPlantingDateBetweenOrderByPlantingDateAsc(start, end);
     }
-//Update plantingcycle refering to its ID and Status
+
     public String updateStatus(UUID id, CycleStatus nextStatus) {
         Optional<PlantingCycle> found = plantingCycleRepository.findById(id);
         if (found.isEmpty()) {
@@ -124,21 +116,21 @@ public class PlantingCycleService {
         plantingCycleRepository.save(cycle);
         return "Planting cycle status updated successfully";
     }
-//count all existing plantingcycle by their group
+
     public List<Object[]> countGroupedByStatus() {
         return plantingCycleRepository.countGroupedByStatus();
     }
-//canceling plantingcycle referring to its grower ID and date
+
     @Transactional
     public String cancelDay(UUID growerId, LocalDate date) {
         int count = plantingCycleRepository.cancelDay(growerId, date, CycleStatus.FAILED, CycleStatus.HARVESTED, LocalDateTime.now());
         return count + " planting cycles cancelled";
     }
-//search plantingcycle using its page
+
     public Page<PlantingCycle> findPage(Pageable pageable) {
         return plantingCycleRepository.findAll(pageable);
     }
-//flagging cyclestatus according on its enum (planned,growing,harvested and failed)
+
     private boolean isAllowed(CycleStatus current, CycleStatus nextStatus) {
         if (current == CycleStatus.PLANNED) {
             return nextStatus == CycleStatus.GROWING || nextStatus == CycleStatus.FAILED;
@@ -148,7 +140,7 @@ public class PlantingCycleService {
         }
         return false;
     }
-//attaching cropbatch and its grower
+
     private String attachRelations(PlantingCycle cycle, PlantingCycle body) {
         if (body.getCropBatch() == null || body.getCropBatch().getId() == null) {
             return "The crop batch with that id does not exist";
