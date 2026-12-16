@@ -22,22 +22,21 @@ public class CropFamilyService {
         this.cropFamilyRepository = cropFamilyRepository;
         this.growerRepository = growerRepository;
     }
-//Insert
+
     public String save(CropFamily cropFamily) {
         cropFamily.setId(null);
         cropFamilyRepository.save(cropFamily);
         return "Crop family saved successfully";
-
     }
-//Search all
+
     public List<CropFamily> findAll() {
         return cropFamilyRepository.findAll();
     }
-//Search by ID
+
     public Optional<CropFamily> findById(UUID id) {
         return cropFamilyRepository.findById(id);
     }
-//Upadate
+
     public Optional<CropFamily> update(UUID id, CropFamily body) {
         Optional<CropFamily> found = cropFamilyRepository.findById(id);
         if (found.isEmpty()) {
@@ -47,7 +46,7 @@ public class CropFamilyService {
         existing.setName(body.getName());
         return Optional.of(cropFamilyRepository.save(existing));
     }
-//Delete
+
     @Transactional
     public String delete(UUID id) {
         Optional<CropFamily> found = cropFamilyRepository.findById(id);
@@ -62,19 +61,7 @@ public class CropFamilyService {
         cropFamilyRepository.delete(cropFamily);
         return "Crop family deleted successfully";
     }
-//Delete all
-    @Transactional
-    public String deleteAll() {
-        for (CropFamily cropFamily : cropFamilyRepository.findAll()) {
-            for (Grower grower : new ArrayList<>(cropFamily.getGrowers())) {
-                grower.getCropFamilies().remove(cropFamily);
-                growerRepository.save(grower);
-            }
-        }
-        cropFamilyRepository.deleteAll();
-        return "All crop families deleted successfully";
-    }
-//Search Unsused cropfamily
+
     public List<CropFamily> findUnused() {
         return cropFamilyRepository.findUnused();
     }

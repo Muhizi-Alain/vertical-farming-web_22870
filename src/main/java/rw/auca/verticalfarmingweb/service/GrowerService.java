@@ -8,8 +8,6 @@ import rw.auca.verticalfarmingweb.entity.Grower;
 import rw.auca.verticalfarmingweb.repository.CropFamilyRepository;
 import rw.auca.verticalfarmingweb.repository.GrowTowerRepository;
 import rw.auca.verticalfarmingweb.repository.GrowerRepository;
-import rw.auca.verticalfarmingweb.repository.HarvestRecordRepository;
-import rw.auca.verticalfarmingweb.repository.PlantingCycleRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,17 +20,13 @@ public class GrowerService {
     private final GrowerRepository growerRepository;
     private final GrowTowerRepository growTowerRepository;
     private final CropFamilyRepository cropFamilyRepository;
-    private final PlantingCycleRepository plantingCycleRepository;
-    private final HarvestRecordRepository harvestRecordRepository;
 
-    public GrowerService(GrowerRepository growerRepository, GrowTowerRepository growTowerRepository, CropFamilyRepository cropFamilyRepository, PlantingCycleRepository plantingCycleRepository, HarvestRecordRepository harvestRecordRepository) {
+    public GrowerService(GrowerRepository growerRepository, GrowTowerRepository growTowerRepository, CropFamilyRepository cropFamilyRepository) {
         this.growerRepository = growerRepository;
         this.growTowerRepository = growTowerRepository;
         this.cropFamilyRepository = cropFamilyRepository;
-        this.plantingCycleRepository = plantingCycleRepository;
-        this.harvestRecordRepository = harvestRecordRepository;
     }
-// Insert
+
     public String save(Grower body) {
         Grower grower = new Grower();
         grower.setFirstName(body.getFirstName());
@@ -45,15 +39,15 @@ public class GrowerService {
         growerRepository.save(grower);
         return "Grower saved successfully";
     }
-// Search all
+
     public List<Grower> findAll() {
         return growerRepository.findAll();
     }
-// Search by ID
+
     public Optional<Grower> findById(UUID id) {
         return growerRepository.findById(id);
     }
-// Update
+
     public Optional<Grower> update(UUID id, Grower body) {
         Optional<Grower> found = growerRepository.findById(id);
         if (found.isEmpty()) {
@@ -65,7 +59,7 @@ public class GrowerService {
         existing.setPhone(body.getPhone());
         return Optional.of(growerRepository.save(existing));
     }
-// Delete
+
     public String delete(UUID id) {
         if (growerRepository.findById(id).isEmpty()) {
             return "The grower with that id does not exist";
@@ -73,25 +67,11 @@ public class GrowerService {
         growerRepository.deleteById(id);
         return "Grower deleted successfully";
     }
-// Delete all
-    @Transactional
-    public String deleteAll() {
-        harvestRecordRepository.deleteAll();
-        plantingCycleRepository.deleteAll();
-        for (Grower grower : growerRepository.findAll()) {
-            if (grower.getCropFamilies() != null) {
-                grower.getCropFamilies().clear();
-            }
-            growerRepository.save(grower);
-        }
-        growerRepository.deleteAll();
-        return "All growers deleted successfully";
-    }
-// Search by cropfamilyName
+
     public List<Grower> findByCropFamilyName(String name) {
         return growerRepository.findByCropFamilyName(name);
     }
-//Create
+
     @Transactional
     public String addCropFamily(UUID growerId, UUID cropFamilyId) {
         Optional<Grower> growerOpt = growerRepository.findById(growerId);
@@ -114,7 +94,7 @@ public class GrowerService {
         growerRepository.save(grower);
         return "Crop family added to the grower";
     }
-// Modify the tower method
+
     @Transactional
     public String changeTower(UUID growerId, int towerNumber) {
         Optional<Grower> growerOpt = growerRepository.findById(growerId);
@@ -134,7 +114,7 @@ public class GrowerService {
         growerRepository.save(grower);
         return "Grow tower changed successfully";
     }
-// Attach tower on its family
+
     private String attachTowerAndFamilies(Grower grower, Grower body) {
         if (body.getGrowTower() != null && body.getGrowTower().getId() != null) {
             Optional<GrowTower> tower = growTowerRepository.findById(body.getGrowTower().getId());

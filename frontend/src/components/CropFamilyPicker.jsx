@@ -1,48 +1,39 @@
-export default function CropFamilyPicker({ families, selectedIds, onChange, required }) {
-  function addFamily(familyId) {
-    if (!familyId || selectedIds.includes(familyId)) {
-      return
-    }
-    onChange([...selectedIds, familyId])
-  }
+import { useId } from 'react'
 
-  function removeFamily(familyId) {
-    onChange(selectedIds.filter((id) => id !== familyId))
-  }
-
-  const available = families.filter((family) => !selectedIds.includes(family.id))
-
+// Pick several crop families for a new grower (the save endpoint takes a list of ids).
+export default function CropFamilyPicker({ families, selectedIds, onChange }) {
+  const id = useId()
+  const available = families.filter((f) => !selectedIds.includes(f.id))
   return (
-    <div className="crop-family-picker">
+    <div>
+      <label htmlFor={id}>Crop families</label>
       <select
+        id={id}
         value=""
-        onChange={(event) => addFamily(event.target.value)}
-        required={required && selectedIds.length === 0}
+        onChange={(e) => e.target.value && onChange([...selectedIds, e.target.value])}
+        disabled={available.length === 0}
       >
-        <option value="">Select crop family</option>
-        {available.map((family) => (
-          <option key={family.id} value={family.id}>
-            {family.name}
+        <option value="">{available.length ? 'Add a crop family…' : 'All crop families added'}</option>
+        {available.map((f) => (
+          <option key={f.id} value={f.id}>
+            {f.name}
           </option>
         ))}
       </select>
       {selectedIds.length > 0 && (
-        <div className="crop-family-picker-chips">
-          {selectedIds.map((familyId) => {
-            const family = families.find((item) => item.id === familyId)
-            if (!family) {
-              return null
-            }
+        <ul className="chips" aria-label="Selected crop families">
+          {selectedIds.map((fid) => {
+            const f = families.find((x) => x.id === fid)
             return (
-              <span className="crop-family-chip" key={familyId}>
-                {family.name}
-                <button type="button" aria-label={`Remove ${family.name}`} onClick={() => removeFamily(familyId)}>
+              <li key={fid} className="chip">
+                {f ? f.name : fid}
+                <button type="button" aria-label={`Remove ${f ? f.name : 'family'}`} onClick={() => onChange(selectedIds.filter((x) => x !== fid))}>
                   ×
                 </button>
-              </span>
+              </li>
             )
           })}
-        </div>
+        </ul>
       )}
     </div>
   )
