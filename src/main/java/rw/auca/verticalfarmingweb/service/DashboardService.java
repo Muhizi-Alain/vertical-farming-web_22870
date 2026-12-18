@@ -12,6 +12,7 @@ import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+// service that counts things for the dashboard
 @Service
 public class DashboardService {
 

@@ -33,7 +33,7 @@ export default function PlantingCyclePage() {
   const location = useLocation()
   const { notice, busy, attempt, clear } = useNotice(location.state?.notice ?? null)
 
-  // Date range (bonus) uses /between; otherwise the status filter uses /by-status or /all.
+  // from/to dates use /between, otherwise the status filter uses /by-status or /all
   const { data, loading, error, reload } = useLoad(() => {
     if (range) return getPlantingCyclesBetween(range.from, range.to)
     return status ? getPlantingCyclesByStatus(status) : getAllPlantingCycles()
@@ -74,7 +74,6 @@ export default function PlantingCyclePage() {
       <PageHeader
         kicker="Production"
         title="Planting cycles"
-        actions={<Link className="btn" to="/planting-cycles/new"><Icon name="plus" size={18} /> New planting cycle</Link>}
       >
         A cycle moves from planned to growing and ends harvested or failed. Harvested and failed cycles are final.
       </PageHeader>

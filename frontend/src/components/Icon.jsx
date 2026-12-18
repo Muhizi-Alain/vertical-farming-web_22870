@@ -1,4 +1,4 @@
-// One icon family: 24px grid, 1.8 stroke, rounded. Decorative by default (aria-hidden).
+// all the icons are here (24px, same stroke). They are hidden from screen readers by default
 const paths = {
   leaf: 'M5 19c0-8 5-14 14-14 0 9-6 14-14 14zm0 0c2-4 5-7 9-9',
   menu: 'M4 7h16M4 12h16M4 17h16',
@@ -20,6 +20,15 @@ const paths = {
   volume: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4v-4zm11 .5a3.5 3.5 0 0 1 0 4m2.5-6.5a7 7 0 0 1 0 9',
   'volume-off': 'M4 9.5h3.5L12 5.5v13l-4.5-4H4v-4zm11.5.5 5 5m0-5-5 5',
   send: 'M21 3 3 10.5l7 2.5 2.5 7L21 3zM10 13l11-10',
+  chevron: 'M6 9l6 6 6-6',
+  refresh: 'M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-10v5m0-8v.01',
+  logout: 'M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10',
+  help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 16.5v.01',
+  panel: 'M4 5h16v14H4zM9 5v14',
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z',
+  scale: 'M5 8h14l1.5 12h-17L5 8zm4.5-3a2.5 2.5 0 0 1 5 0M12 12v3',
+  layers: 'M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5',
   mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
   lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8c0-3.3 3.1-6 7-6s7 2.7 7 6',

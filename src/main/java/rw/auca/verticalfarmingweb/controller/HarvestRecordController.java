@@ -16,6 +16,7 @@ import rw.auca.verticalfarmingweb.service.HarvestRecordService;
 import java.util.List;
 import java.util.UUID;
 
+// controller for harvest record: receives the requests of /api and gives the answer
 @RestController
 @RequestMapping("/api/harvest-records")
 public class HarvestRecordController {
@@ -36,6 +37,11 @@ public class HarvestRecordController {
             return new ResponseEntity<>(message, HttpStatus.BAD_REQUEST);
         }
         return new ResponseEntity<>(message, HttpStatus.NOT_FOUND);
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<HarvestRecord>> findAll() {
+        return new ResponseEntity<>(harvestRecordService.findAll(), HttpStatus.OK);
     }
 
     @GetMapping("/crop-batch/{batchCode}")

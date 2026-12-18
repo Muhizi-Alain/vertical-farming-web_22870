@@ -7,6 +7,7 @@ import rw.auca.verticalfarmingweb.enums.Role;
 import java.util.Optional;
 import java.util.UUID;
 
+// repository: talks to the database table of app user
 public interface AppUserRepository extends JpaRepository<AppUser, UUID> {
 
     Optional<AppUser> findByEmailIgnoreCase(String email);
@@ -14,4 +15,8 @@ public interface AppUserRepository extends JpaRepository<AppUser, UUID> {
     boolean existsByEmailIgnoreCase(String email);
 
     boolean existsByRole(Role role);
+
+    long countByRole(Role role);
+
+    java.util.List<AppUser> findAllByOrderByEmailAsc();
 }

@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+// entity: one row of the table of crop family
 @Entity
 @Table(name = "crop_family")
 public class CropFamily extends AuditableEntity {

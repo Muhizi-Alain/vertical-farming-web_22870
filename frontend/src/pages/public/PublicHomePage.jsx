@@ -22,7 +22,7 @@ export default function PublicHomePage() {
             sizes="100vw"
             width="2800"
             height="1640"
-            fetchPriority="high"
+            fetchpriority="high"
             alt="Tall indoor growing towers with shelves of leafy green plants, lit by soft light with red LED strips glowing behind the leaves."
           />
         </picture>

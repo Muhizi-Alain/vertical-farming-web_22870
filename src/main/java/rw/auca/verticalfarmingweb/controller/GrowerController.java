@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+// controller for grower: receives the requests of /api and gives the answer
 @RestController
 @RequestMapping("/api/growers")
 public class GrowerController {

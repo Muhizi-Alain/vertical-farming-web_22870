@@ -2,10 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { video } from '../content/learn'
 import Icon from './Icon'
 
-// Wide, looping video that plays only while it is on screen.
-// It starts muted (browsers only allow muted autoplay); the visitor can unmute and set the volume.
-// Clicking or tapping the video (or pressing Enter/Space on it) pauses and resumes it.
-// Visitors with "reduce motion" turned on get no autoplay.
+// wide video that plays only while you can see it
+// it starts muted (browsers need that for autoplay), the visitor can unmute and change the volume
+// click on the video to pause or play it
+// no autoplay if the visitor chose "reduce motion"
 const params = new URLSearchParams({
   enablejsapi: '1',
   mute: '1',
@@ -22,7 +22,7 @@ const params = new URLSearchParams({
 export default function VideoEmbed() {
   const frame = useRef(null)
   const iframe = useRef(null)
-  const [near, setNear] = useState(false) // load the player shortly before it is needed
+  const [near, setNear] = useState(false) // load the player a bit before it is needed
   const [ready, setReady] = useState(false)
   const [visible, setVisible] = useState(false)
   const [playing, setPlaying] = useState(false)

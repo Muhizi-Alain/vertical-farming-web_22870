@@ -1,5 +1,5 @@
-// Public-facing text about vertical farming. Every factual statement here is taken from one of
-// the sources below and kept qualitative on purpose: the sources give no single reliable number.
+// texts for the public pages about vertical farming
+// each fact comes from one of the sources listed below
 
 export const sources = [
   {

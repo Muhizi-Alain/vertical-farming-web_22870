@@ -1,14 +1,14 @@
 import { useCallback, useState } from 'react'
 import { readError } from '../api/api'
 
-// Shows the server's own sentence: green when the request worked, red when refused.
+// keeps the message of the server: green if it worked, red if it was refused
 export default function useNotice(initial = null) {
   const [notice, setNotice] = useState(initial)
   const [busy, setBusy] = useState(false)
 
   const clear = useCallback(() => setNotice(null), [])
 
-  // attempt(promise, { success, onOk }) -> true when the server accepted it.
+  // attempt(promise, { success, onOk }) gives true when the server accepted it
   const attempt = useCallback(async (promise, { success = 'Done.', onOk } = {}) => {
     setBusy(true)
     try {

@@ -12,8 +12,8 @@ import rw.auca.verticalfarmingweb.enums.Role;
 
 import java.util.UUID;
 
-// A login account. Separate from Grower: a grower record is a person on the farm,
-// an account is someone who signs in to the website.
+// a login account (email, password hash and role)
+// a Grower is a person working on the farm, an account is someone who logs in
 @Entity
 @Table(name = "app_user")
 public class AppUser extends AuditableEntity {

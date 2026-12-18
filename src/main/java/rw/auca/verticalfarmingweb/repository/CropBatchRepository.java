@@ -8,6 +8,7 @@ import rw.auca.verticalfarmingweb.entity.CropBatch;
 import java.util.List;
 import java.util.UUID;
 
+// repository: talks to the database table of crop batch
 public interface CropBatchRepository extends JpaRepository<CropBatch, UUID> {
 
     List<CropBatch> findByCropNameIgnoreCaseOrderByVarietyAsc(String cropName);

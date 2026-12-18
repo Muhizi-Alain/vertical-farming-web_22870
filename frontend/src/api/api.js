@@ -1,19 +1,18 @@
 import axios from 'axios'
 
-// The only file that knows where the backend lives. In development Vite proxies
-// /api to Spring Boot (see vite.config.js), so no CORS configuration is needed.
+// the only file that knows the backend address. Vite sends /api to Spring Boot
+// (see vite.config.js)
 const api = axios.create({ baseURL: '/api' })
 
-// Turns an Axios error into one sentence we can show to the user.
-// The backend answers with plain text for business-rule refusals; Spring's own
-// 400/500 answers are JSON objects, so we read their message instead.
+// turns an axios error into a sentence to show the user
+// our backend sends plain text messages, but Spring errors are JSON, so we read the message from them
 export function readError(error) {
   if (error.response) {
     const { data, status } = error.response
     if (typeof data === 'string' && data.trim() !== '') {
       return data
     }
-    // The dev proxy answers 5xx with an empty body when Spring Boot is not running.
+    // when Spring Boot is off, the proxy gives an empty 5xx answer
     if (status >= 500 && (data === '' || data == null)) {
       return 'Cannot reach the server. Is Spring Boot running?'
     }

@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -16,14 +17,10 @@ import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 
 import java.nio.charset.StandardCharsets;
 
-/**
- * Who may call what. Roles:
- *  ADMIN  - the farm operator: every endpoint.
- *  GROWER - any signed-in grower account: reads everything, and does the daily production work
- *           (create/update planting cycles, change their status, write harvest records).
- * Everything else that changes data (towers, crop families, growers, crop batches, deletes,
- * cancel-day, harvest-record delete) is ADMIN only.
- */
+// who can call what:
+// ADMIN can do everything
+// GROWER can read everything, create and update planting cycles, change their status
+// and save harvest records. Everything else that changes data is ADMIN only
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -43,11 +40,12 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        // Cookie-based CSRF token that the browser app echoes in the X-XSRF-TOKEN header (axios does this).
+        // the CSRF token is sent in a cookie and the frontend sends it back in the X-XSRF-TOKEN header
         CsrfTokenRequestAttributeHandler csrfHandler = new CsrfTokenRequestAttributeHandler();
-        csrfHandler.setCsrfRequestAttributeName(null); // load the token on every request so the cookie is always set
+        csrfHandler.setCsrfRequestAttributeName(null); // load the token on every request so the cookie is always there
 
         http
+                .cors(Customizer.withDefaults()) // use the settings of CorsConfig
                 .csrf(csrf -> csrf
                         .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                         .csrfTokenRequestHandler(csrfHandler))
@@ -59,6 +57,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/auth/me").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/contact").permitAll()
                         .requestMatchers("/api/contact/**", "/api/contact").hasRole("ADMIN")
+                        .requestMatchers("/api/users", "/api/users/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/**").hasAnyRole("ADMIN", "GROWER")
                         .requestMatchers(HttpMethod.POST, "/api/planting-cycles/save", "/api/harvest-records/save").hasAnyRole("ADMIN", "GROWER")
                         .requestMatchers(HttpMethod.PUT, "/api/planting-cycles/update/**").hasAnyRole("ADMIN", "GROWER")

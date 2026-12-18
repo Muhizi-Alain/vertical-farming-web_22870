@@ -99,8 +99,8 @@ export default function CropBatchPage() {
               <h2 id="batch-list-title">{activeSearch ? `Crop batches for “${activeSearch}”` : 'All crop batches'}</h2>
             </div>
             <form className="search-bar" onSubmit={runSearch} role="search">
-              <label htmlFor="batch-search" className="sr-only">Search by crop name</label>
-              <input id="batch-search" type="search" placeholder="Search by crop name, e.g. Lettuce" value={search} onChange={(e) => setSearch(e.target.value)} />
+              <label htmlFor="batch-search" className="sr-only">Search by cropName</label>
+              <input id="batch-search" type="search" placeholder="Search by cropName, e.g. Lettuce" value={search} onChange={(e) => setSearch(e.target.value)} />
               <button type="submit" className="btn"><Icon name="search" size={18} /> Search</button>
               <button type="button" className="btn btn-outline" onClick={() => { setSearch(''); setActiveSearch('') }}>Show all</button>
             </form>

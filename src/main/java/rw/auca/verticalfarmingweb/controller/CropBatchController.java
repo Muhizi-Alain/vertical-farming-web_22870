@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+// controller for crop batch: receives the requests of /api and gives the answer
 @RestController
 @RequestMapping("/api/crop-batches")
 public class CropBatchController {

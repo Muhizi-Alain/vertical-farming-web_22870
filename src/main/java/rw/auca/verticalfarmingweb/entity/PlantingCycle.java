@@ -14,6 +14,7 @@ import rw.auca.verticalfarmingweb.enums.CycleStatus;
 import java.time.LocalDate;
 import java.util.UUID;
 
+// entity: one row of the table of planting cycle
 @Entity
 @Table(name = "planting_cycle")
 public class PlantingCycle extends AuditableEntity {

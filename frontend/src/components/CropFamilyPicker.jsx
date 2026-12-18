@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-// Pick several crop families for a new grower (the save endpoint takes a list of ids).
+// choose crop families for a new grower (the save endpoint takes a list of ids)
 export default function CropFamilyPicker({ families, selectedIds, onChange }) {
   const id = useId()
   const available = families.filter((f) => !selectedIds.includes(f.id))
