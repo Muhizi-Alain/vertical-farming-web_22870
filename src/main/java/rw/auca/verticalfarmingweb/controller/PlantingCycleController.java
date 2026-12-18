@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+// controller for planting cycle: receives the requests of /api and gives the answer
 @RestController
 @RequestMapping("/api/planting-cycles")
 public class PlantingCycleController {

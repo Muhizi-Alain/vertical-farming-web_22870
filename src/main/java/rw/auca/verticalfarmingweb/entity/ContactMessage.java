@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 
 import java.util.UUID;
 
-// A message sent from the public Contact page. Only administrators can read it.
+// a message sent from the Contact page
 @Entity
 @Table(name = "contact_message")
 public class ContactMessage extends AuditableEntity {

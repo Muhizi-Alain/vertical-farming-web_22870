@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 
-// Shared frame for the login and sign-up pages: photo panel on the left, form card on the right.
+// frame for login and sign up: photo on the left, form on the right
 export default function AuthShell({ title, tagline, cardTitle, children }) {
   useEffect(() => {
     document.title = `${cardTitle} · Vertical Farming Web`

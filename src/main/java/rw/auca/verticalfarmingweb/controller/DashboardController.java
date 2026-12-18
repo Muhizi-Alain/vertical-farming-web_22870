@@ -9,6 +9,7 @@ import rw.auca.verticalfarmingweb.service.DashboardService;
 
 import java.util.Map;
 
+// controller for the numbers shown on the dashboard
 @RestController
 @RequestMapping("/api/dashboard")
 public class DashboardController {

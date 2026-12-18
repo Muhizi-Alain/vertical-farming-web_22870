@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { readError } from '../api/api'
 
-// Loads data when the page opens (and when deps change). Exposes loading and
-// error states so every screen can show them, plus reload() after a change.
+// loads data when the page opens (and when deps change)
+// gives loading, error and reload() to call after a change
 export default function useLoad(fetcher, deps = []) {
   const [state, setState] = useState({ data: null, loading: true, error: '' })
   const [tick, setTick] = useState(0)

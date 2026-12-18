@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Icon from './Icon'
 
-// Text input with a leading icon. With `password`, adds a show/hide button inside the field.
+// text input with an icon. With password it also has a show/hide button
 export default function IconInput({ icon, password = false, ...props }) {
   const [shown, setShown] = useState(false)
   return (

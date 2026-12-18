@@ -9,6 +9,7 @@ import jakarta.persistence.Table;
 
 import java.util.UUID;
 
+// entity: one row of the table of crop batch
 @Entity
 @Table(name = "crop_batch")
 public class CropBatch extends AuditableEntity {

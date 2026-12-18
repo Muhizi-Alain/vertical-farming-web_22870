@@ -12,6 +12,9 @@ import java.util.regex.Pattern;
 @Service
 public class AuthService {
 
+    public static final String CREATED = "Account created successfully";
+    public static final String DUPLICATE = "An account with that email already exists";
+
     private static final Pattern EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
 
     private final AppUserRepository appUserRepository;
@@ -22,10 +25,13 @@ public class AuthService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    // Public sign-up always creates a GROWER account. Administrators are never created here.
+    // sign up always makes a GROWER, an ADMIN is never created here
     public String register(String fullName, String email, String password) {
         if (fullName == null || fullName.isBlank()) {
             return "Full name is required";
+        }
+        if (fullName.trim().length() > 100) {
+            return "Full name must be at most 100 characters";
         }
         if (email == null || !EMAIL.matcher(email.trim()).matches()) {
             return "Enter a valid email address";
@@ -37,7 +43,7 @@ public class AuthService {
             return "Password must be at most 72 bytes long";
         }
         if (appUserRepository.existsByEmailIgnoreCase(email.trim())) {
-            return "An account with that email already exists";
+            return DUPLICATE;
         }
         AppUser user = new AppUser();
         user.setFullName(fullName.trim());
@@ -45,7 +51,7 @@ public class AuthService {
         user.setPasswordHash(passwordEncoder.encode(password));
         user.setRole(Role.GROWER);
         appUserRepository.save(user);
-        return "Account created successfully";
+        return CREATED;
     }
 
     public Optional<AppUser> findByEmail(String email) {

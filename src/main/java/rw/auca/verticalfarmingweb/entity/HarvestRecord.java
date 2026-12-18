@@ -11,6 +11,7 @@ import jakarta.persistence.Table;
 import java.time.LocalDate;
 import java.util.UUID;
 
+// entity: one row of the table of harvest record
 @Entity
 @Table(name = "harvest_record")
 public class HarvestRecord extends AuditableEntity {

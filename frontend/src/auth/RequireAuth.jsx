@@ -1,8 +1,8 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from './AuthContext'
 
-// Keeps signed-out visitors out of the dashboard. The server enforces the real rules;
-// this only avoids showing screens that would answer 401.
+// stops people who are not logged in from opening the dashboard
+// the server still checks the real rules, this only avoids pages that would give 401
 export default function RequireAuth() {
   const { user, loading } = useAuth()
   const location = useLocation()

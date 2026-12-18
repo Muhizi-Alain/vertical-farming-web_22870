@@ -1,7 +1,7 @@
 import { useAuth } from '../auth/AuthContext'
 import Icon from './Icon'
 
-// Shown to non-administrators on pages where only administrators can change data.
+// shown to growers on pages where only the admin can change data
 export default function ReadOnlyNote({ children = 'Your grower account can view this page. Only an administrator can add, edit or delete these records.' }) {
   const { isAdmin } = useAuth()
   if (isAdmin) return null

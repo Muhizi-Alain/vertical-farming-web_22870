@@ -9,7 +9,10 @@ import rw.auca.verticalfarmingweb.entity.PlantingCycle;
 import java.util.List;
 import java.util.UUID;
 
+// repository: talks to the database table of harvest record
 public interface HarvestRecordRepository extends JpaRepository<HarvestRecord, UUID> {
+
+    List<HarvestRecord> findAllByOrderByRecordedDateDesc();
 
     boolean existsByPlantingCycle(PlantingCycle plantingCycle);
 

@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
+// repository: talks to the database table of planting cycle
 public interface PlantingCycleRepository extends JpaRepository<PlantingCycle, UUID> {
 
     List<PlantingCycle> findByStatusOrderByPlantingDateAsc(CycleStatus status);

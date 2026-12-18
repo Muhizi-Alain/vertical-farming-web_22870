@@ -18,10 +18,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Contact page messages. POST is public (anyone can write to the farm); everything else is ADMIN only
- * (see SecurityConfig). Plain-text messages, like the rest of the API.
- */
+// controller for the messages sent from the Contact page
+// anyone can send one (POST), only the admin can read, mark or delete them
 @RestController
 @RequestMapping("/api/contact")
 public class ContactController {
@@ -35,7 +33,7 @@ public class ContactController {
 
     @PostMapping
     public ResponseEntity<String> send(@RequestBody Map<String, String> body) {
-        // Hidden "website" field: people don't see it, spam bots fill it in. Pretend it worked and drop it.
+        // the "website" field is hidden, only spam bots fill it. We answer ok but do not save it
         String trap = body.get("website");
         if (trap != null && !trap.isBlank()) {
             return new ResponseEntity<>("Message sent", HttpStatus.CREATED);

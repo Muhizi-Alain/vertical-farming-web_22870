@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+// service for harvest record: the business rules are here, the controller calls it
 @Service
 public class HarvestRecordService {
 
@@ -40,6 +41,10 @@ public class HarvestRecordService {
         record.setPlantingCycle(plantingCycle);
         harvestRecordRepository.save(record);
         return "Harvest record saved successfully";
+    }
+
+    public List<HarvestRecord> findAll() {
+        return harvestRecordRepository.findAllByOrderByRecordedDateDesc();
     }
 
     public List<HarvestRecord> findByBatchCode(String batchCode) {

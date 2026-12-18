@@ -8,8 +8,8 @@ import useLoad from '../hooks/useLoad'
 import { getAllCropBatches } from '../services/cropBatchService'
 import { getPlantingCyclesByStatus } from '../services/plantingCycleService'
 
-// The API lists harvest records per crop batch, so this page is a doorway:
-// open a batch history, or pick a harvested cycle to record a harvest on.
+// harvest records are listed per crop batch, so this page lets you open a batch history
+// or pick a harvested cycle to add a harvest record
 export default function HarvestRecordsPage() {
   const navigate = useNavigate()
   const batches = useLoad(getAllCropBatches)

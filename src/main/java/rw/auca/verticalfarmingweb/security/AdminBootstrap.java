@@ -13,11 +13,8 @@ import rw.auca.verticalfarmingweb.repository.AppUserRepository;
 
 import java.security.SecureRandom;
 
-/**
- * Creates the first administrator when none exists, so the site can be managed after a fresh install.
- * Set VFW_ADMIN_EMAIL and VFW_ADMIN_PASSWORD to choose them; otherwise a random password is created
- * and printed once in the server log.
- */
+// when the app starts and there is no ADMIN yet, this creates the first admin
+// the password comes from VFW_ADMIN_PASSWORD, if it is empty a random one is printed in the log
 @Component
 public class AdminBootstrap implements ApplicationRunner {
 

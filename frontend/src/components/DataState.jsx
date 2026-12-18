@@ -1,4 +1,4 @@
-// Shared loading / error / empty handling so every list behaves the same way.
+// shows loading, error or empty text so all the lists work the same way
 export default function DataState({ loading, error, empty, emptyText, onRetry, children, hasData }) {
   if (loading && !hasData) {
     return (

@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+// service for grow tower: the business rules are here, the controller calls it
 @Service
 public class GrowTowerService {
 

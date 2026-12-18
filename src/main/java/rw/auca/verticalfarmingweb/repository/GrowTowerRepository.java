@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+// repository: talks to the database table of grow tower
 public interface GrowTowerRepository extends JpaRepository<GrowTower, UUID> {
 
     Optional<GrowTower> findByTowerNumber(int towerNumber);

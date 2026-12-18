@@ -18,32 +18,36 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import rw.auca.verticalfarmingweb.entity.AppUser;
+import rw.auca.verticalfarmingweb.security.LoginAttemptService;
 import rw.auca.verticalfarmingweb.service.AuthService;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 
+// controller for sign up, log in, log out and "who am I" (/api/auth)
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
     private final AuthService authService;
+    private final LoginAttemptService loginAttempts;
     private final AuthenticationManager authenticationManager;
     private final HttpSessionSecurityContextRepository contextRepository = new HttpSessionSecurityContextRepository();
 
-    public AuthController(AuthService authService, AuthenticationManager authenticationManager) {
+    public AuthController(AuthService authService, AuthenticationManager authenticationManager, LoginAttemptService loginAttempts) {
         this.authService = authService;
+        this.loginAttempts = loginAttempts;
         this.authenticationManager = authenticationManager;
     }
 
     @PostMapping("/register")
     public ResponseEntity<String> register(@RequestBody Map<String, String> body) {
         String message = authService.register(body.get("fullName"), body.get("email"), body.get("password"));
-        if (message.equals("Account created successfully")) {
+        if (message.equals(AuthService.CREATED)) {
             return new ResponseEntity<>(message, HttpStatus.CREATED);
         }
-        if (message.equals("An account with that email already exists")) {
+        if (message.equals(AuthService.DUPLICATE)) {
             return new ResponseEntity<>(message, HttpStatus.CONFLICT);
         }
         return new ResponseEntity<>(message, HttpStatus.BAD_REQUEST);
@@ -56,12 +60,18 @@ public class AuthController {
         if (email == null || email.isBlank() || password == null || password.isEmpty()) {
             return new ResponseEntity<>("Enter your email and password", HttpStatus.BAD_REQUEST);
         }
+        long wait = loginAttempts.minutesLocked(email);
+        if (wait > 0) {
+            return new ResponseEntity<>("Too many failed attempts. Try again in " + wait + (wait == 1 ? " minute" : " minutes"), HttpStatus.TOO_MANY_REQUESTS);
+        }
         Authentication authentication;
         try {
             authentication = authenticationManager.authenticate(UsernamePasswordAuthenticationToken.unauthenticated(email.trim(), password));
         } catch (AuthenticationException e) {
+            loginAttempts.recordFailure(email);
             return new ResponseEntity<>("Incorrect email or password", HttpStatus.UNAUTHORIZED);
         }
+        loginAttempts.clear(email);
         if (request.getSession(false) != null) {
             request.changeSessionId();
         }

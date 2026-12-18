@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-// Visible label + optional hint + inline error, wired with aria-describedby.
+// label + hint + error message for an input
 export default function Field({ label, hint, error, required, children }) {
   const id = useId()
   const describedBy = [hint ? `${id}-hint` : '', error ? `${id}-err` : ''].filter(Boolean).join(' ') || undefined

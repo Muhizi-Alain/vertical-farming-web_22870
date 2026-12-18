@@ -13,6 +13,7 @@ import GrowerPage from './pages/GrowerPage'
 import GrowTowerPage from './pages/GrowTowerPage'
 import HarvestRecordsPage from './pages/HarvestRecordsPage'
 import MessagesPage from './pages/MessagesPage'
+import UsersPage from './pages/UsersPage'
 import NotFoundPage from './pages/NotFoundPage'
 import PlantingCycleDetailPage from './pages/PlantingCycleDetailPage'
 import PlantingCycleFormPage from './pages/PlantingCycleFormPage'
@@ -23,8 +24,7 @@ import BlogPostPage from './pages/public/BlogPostPage'
 import ContactPage from './pages/public/ContactPage'
 import PublicHomePage from './pages/public/PublicHomePage'
 
-// The dashboard keeps the original management routes (/growers, /planting-cycles/new, ...).
-// They all sit behind the login check, and the API enforces the account's role on every call.
+// the main screens (growers, planting cycles...) need a login, and the API checks the role
 export default function App() {
   return (
     <Routes>
@@ -53,6 +53,7 @@ export default function App() {
           <Route path="planting-cycles/:id" element={<PlantingCycleDetailPage />} />
           <Route path="harvest-records" element={<HarvestRecordsPage />} />
           <Route path="messages" element={<MessagesPage />} />
+          <Route path="users" element={<UsersPage />} />
         </Route>
       </Route>
 

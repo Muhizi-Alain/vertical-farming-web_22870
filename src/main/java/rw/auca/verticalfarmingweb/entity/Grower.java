@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+// entity: one row of the table of grower
 @Entity
 @Table(name = "grower")
 public class Grower extends AuditableEntity {

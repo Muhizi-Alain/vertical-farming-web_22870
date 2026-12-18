@@ -1,4 +1,4 @@
-// Original illustration drawn for this project: a grow tower, tier by tier, under LED strips.
+// drawing of a grow tower, made for this project
 export default function TowerIllustration({ className = '' }) {
   const tiers = [0, 1, 2, 3, 4]
   return (

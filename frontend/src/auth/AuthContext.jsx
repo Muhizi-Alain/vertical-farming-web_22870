@@ -8,7 +8,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
 
-  // Who is signed in? The server keeps the session; this just asks it.
+  // ask the server who is logged in (the server keeps the session)
   useEffect(() => {
     getCurrentUser()
       .then((response) => setUser(response.data))
@@ -16,7 +16,7 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false))
   }, [])
 
-  // If the session ends while the app is open, drop back to signed-out.
+  // if the session ends while the app is open, go back to logged out
   useEffect(() => {
     const id = api.interceptors.response.use(
       (response) => response,

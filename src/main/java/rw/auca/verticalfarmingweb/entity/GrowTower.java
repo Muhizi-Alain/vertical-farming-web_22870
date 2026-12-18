@@ -8,6 +8,7 @@ import jakarta.persistence.Table;
 
 import java.util.UUID;
 
+// entity: one row of the table of grow tower
 @Entity
 @Table(name = "grow_tower")
 public class GrowTower extends AuditableEntity {

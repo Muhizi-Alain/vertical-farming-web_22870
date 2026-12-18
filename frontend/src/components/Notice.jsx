@@ -1,6 +1,6 @@
 import Icon from './Icon'
 
-// Server message: green (success) or red (refused). Not colour-only: icon + wording.
+// message from the server: green when it worked, red when it was refused (with an icon too)
 export default function Notice({ notice, onDismiss }) {
   if (!notice) {
     return null
